@@ -2,7 +2,11 @@
 
 Official **Claude Code** plugin for **[Prevue](https://prevue.spaciotechtonics.info)** by **Spacio Techtonics**.
 
-Connects Claude Code and Claude to the hosted Prevue MCP server (`https://prevue.spaciotechtonics.info/mcp`) over OAuth 2.0 + HTTPS.
+- **Version:** `v1.2.0`
+- **Registry ID:** `io.github.SPACIO-TECHTONICS/prevue-mcp`
+- **Endpoint:** `https://prevue.spaciotechtonics.info/mcp`
+
+Connects Claude Code and Claude to the hosted Prevue MCP server (`https://prevue.spaciotechtonics.info/mcp`) over OAuth 2.1 + HTTPS.
 
 ## Capabilities
 
@@ -12,8 +16,8 @@ Connects Claude Code and Claude to the hosted Prevue MCP server (`https://prevue
 
 ## Links
 
-- MCP Server Hub: [SpacioTechTonics/prevue-mcp](https://github.com/SpacioTechTonics/prevue-mcp)
-- Documentation: `https://github.com/SpacioTechTonics/prevue-mcp#readme`
+- MCP Server Hub: [SPACIO-TECHTONICS/prevue-mcp](https://github.com/SPACIO-TECHTONICS/prevue-mcp)
+- Documentation: `https://prevue.spaciotechtonics.info/docs`
 - Privacy Policy: `https://prevue.spaciotechtonics.info/privacy`
 
 ## License
