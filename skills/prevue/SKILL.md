@@ -17,15 +17,19 @@ Use the `prevue` / `prevuemcp` MCP server (`https://prevue.spaciotechtonics.info
 
 1. **Always inspect first**: call `get_active_model` before filtering layers, storeys, or running clashes so you use real layer names, storey names, and model units.
 2. **Quantities & QA**:
-   - Use `calculate_quantity_takeoffs` with `groupBy: "layer"` or `"material"`.
+   - Use `calculate_quantity_takeoffs` with `groupBy: "layer"` or `"material"`, and `export_qto_excel` when the user wants a spreadsheet.
    - Use `audit_geometry` for open/invalid geometry checks.
-   - Use `detect_geometric_clashes` and `check_minimum_clearance` with exact layer patterns from `get_active_model`.
-3. **Visual verification**:
+   - Use `detect_geometric_clashes` and `check_minimum_clearance` with exact layer patterns from `get_active_model`. Use `navigate_to_clash` and `export_clash_report` to review or export findings.
+3. **Walkthrough, Saved 3D Views & Panoramas**:
+   - Use `list_saved_views` and `restore_saved_view` to jump to saved cameras extracted from Revit, SketchUp, Rhino, and IngeTrazo models.
+   - Use `assign_media_to_saved_view` to attach or clear 2D images or 360° panoramas on a saved view.
+   - Use `control_walkthrough`, `export_panorama`, `ensure_panos_drive_folder`, `sync_panoramas_from_drive`, and `assign_panorama_to_room` for 360° room walkthroughs.
+4. **Visual verification**:
    - After changing visibility, view styles, section planes, camera views, or running any 3D/geometry task, tell the user to check the result in their Prevue 3D viewport (and optionally call `capture_viewport` if they want a snapshot).
-4. **Batching**:
+5. **Batching**:
    - Prefer `batch_execute` when applying 2 or more independent view/visibility changes in sequence.
 
 ## Safety
 
-- Confirm with the user before calling destructive, reset, or access-change tools (`unlink_model`, `navigate_home`, `manage_issue` with `action: "delete"`, and `manage_sharing` with `enable_public`, `disable_public`, `share_with_email`, or `revoke_email`).
-- Do not invent layer names, storey names, or project URLs.
+- Confirm with the user before calling destructive, reset, or access-change tools (`unlink_model`, `navigate_home`, `delete_level`, `manage_issue` with `action: "delete"`, and `manage_sharing` with `enable_public`, `disable_public`, `share_with_email`, or `revoke_email`).
+- Do not invent layer names, storey names, view IDs, or project URLs.
